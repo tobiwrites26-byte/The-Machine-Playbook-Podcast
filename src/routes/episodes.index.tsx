@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { EpisodePlayButton } from "@/components/site/EpisodePlayButton";
 import { EpisodeArtwork } from "@/components/site/EpisodeArtwork";
 import { episodeIcons, listenLinks } from "@/data/site";
-import { getEpisodeTopics, getEpisodes } from "@/data/episodes";
+import { getEpisodeTopics, getEpisodes, knownEpisodeTopics } from "@/data/episodes";
 import { pageHead } from "@/lib/seo";
 
 /** All filter state is optional so plain /episodes links stay valid. */
@@ -15,6 +15,18 @@ type EpisodeSearch = {
   sort?: "newest" | "oldest";
   page?: number;
 };
+
+/**
+ * Normalises a raw query value: trims whitespace and strips any leading or
+ * trailing slashes. Crawler trailing-slash normalisation can land inside the
+ * query string (`?topic=Budgeting/`); without this the page would re-render
+ * its chips from the mutated value and generate an endless stream of new URLs.
+ */
+function normaliseValue(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const cleaned = value.replace(/[/\\]+$/, "").replace(/^[/\\]+/, "").trim();
+  return cleaned.length > 0 ? cleaned : undefined;
+}
 
 /** Drops empty/default values so filtered URLs stay tidy and stable. */
 function cleanSearch(input: {
@@ -39,13 +51,20 @@ export const Route = createFileRoute("/episodes/")({
   // server-rendered and crawlable.
   // Only non-default values are kept, so /episodes stays a clean canonical URL
   // and never redirects to a normalised query string.
-  validateSearch: (search: Record<string, unknown>): EpisodeSearch =>
-    cleanSearch({
-      q: typeof search['q'] === "string" ? search['q'] : undefined,
-      topic: typeof search['topic'] === "string" ? search['topic'] : undefined,
-      sort: search['sort'] === "oldest" ? "oldest" : undefined,
-      page: Math.max(1, Number(search['page'] ?? 1) || 1),
-    }),
+  // Values are normalised (trimmed, trailing slashes stripped) and `topic` is
+  // restricted to real topic labels, so mutated URLs collapse back onto a
+  // canonical one instead of producing infinite new permutations.
+  validateSearch: (search: Record<string, unknown>): EpisodeSearch => {
+    const rawTopic = normaliseValue(search['topic']);
+    const topic = rawTopic && knownEpisodeTopics.includes(rawTopic) ? rawTopic : undefined;
+    return cleanSearch({
+      q: normaliseValue(search['q']),
+      topic,
+      sort: normaliseValue(search['sort']) === "oldest" ? "oldest" : undefined,
+      page: Math.max(1, Math.floor(Number(search['page'] ?? 1)) || 1),
+    });
+  },
+
   loader: async () => ({
     episodes: await getEpisodes(),
     topics: await getEpisodeTopics(),

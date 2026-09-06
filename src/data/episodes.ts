@@ -270,3 +270,12 @@ export async function getEpisodeTopics(): Promise<string[]> {
   episodes.forEach((e) => e.topics?.forEach((t) => topics.add(t)));
   return [...topics].sort((a, b) => a.localeCompare(b));
 }
+
+/**
+ * Synchronous list of known topic labels, used by `/episodes`'s
+ * `validateSearch` to reject arbitrary `?topic=` values. Search param
+ * validation runs synchronously, so it cannot await `getEpisodeTopics()`.
+ */
+export const knownEpisodeTopics: string[] = [
+  ...new Set(staticEpisodes.flatMap((e) => e.topics ?? [])),
+].sort((a, b) => a.localeCompare(b));
