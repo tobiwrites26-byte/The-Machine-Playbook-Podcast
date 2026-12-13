@@ -72,33 +72,24 @@ const sections: Section[] = [
 
 function Disclaimer() {
   return (
-    <div className="aurora animate-aurora scanlines">
+    <div className="scanlines">
       <div className="section-shell py-14 sm:py-20">
-        <p className="eyebrow animate-rise">
-          <span className="inline-block" aria-hidden>
-            ◆
-          </span>{" "}
-          Read before you act
-        </p>
-        <h1 className="animate-rise mt-4 text-4xl sm:text-5xl">
-          <span className="gradient-text animate-gradient">Disclaimer</span>
-        </h1>
-        <p className="mt-4 flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-muted-foreground">
+        <h1 className="animate-rise text-4xl sm:text-5xl">Disclaimer</h1>
+        <p className="mt-4 flex items-center gap-2 font-mono text-sm text-muted-foreground">
           <Sparkles className="h-4 w-4 text-primary" aria-hidden />
           Last Updated: September 2026
         </p>
 
         <Reveal variant="up">
-          <div className="mt-10 rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/10 to-transparent p-6 sm:p-8">
+          <div className="mt-10 rounded-2xl border border-primary/40 bg-primary/10 p-6 sm:p-8">
             <div className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-coral text-background">
                 <AlertTriangle className="h-6 w-6" aria-hidden />
               </span>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                <span className="font-semibold text-foreground">Heads up.</span> The Money
-                Playbook Podcast is a conversation, not a prescription. Everything you hear is
-                shared for learning and entertainment — always do your own homework before making
-                money moves.
+                <span className="font-semibold text-foreground">Heads up.</span> The Money Playbook
+                Podcast is a conversation, not a prescription. Everything you hear is shared for
+                learning and entertainment — always do your own homework before making money moves.
               </p>
             </div>
           </div>
@@ -120,9 +111,7 @@ function Disclaimer() {
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <div className="min-w-0">
-                      <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                        Section {s.num}
-                      </p>
+                      <p className="font-mono text-xs text-muted-foreground">Section {s.num}</p>
                       <h2 className="text-xl font-semibold tracking-tight">{s.title}</h2>
                     </div>
                   </header>
@@ -145,7 +134,7 @@ function Disclaimer() {
             </div>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform duration-300 "
             >
               <Sparkles className="h-4 w-4" aria-hidden />
               {CONTACT_EMAIL}

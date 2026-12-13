@@ -21,7 +21,10 @@ export const Route = createFileRoute("/episodes/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Episode not found — The Money Playbook Podcast" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: "Episode not found — The Money Playbook Podcast" },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const { episode } = loaderData;
@@ -72,7 +75,6 @@ export const Route = createFileRoute("/episodes/$slug")({
   component: EpisodeDetail,
 });
 
-
 function EpisodeDetail() {
   const { episode, more } = Route.useLoaderData();
   const { playAt, current, currentTime } = usePlayer();
@@ -84,7 +86,7 @@ function EpisodeDetail() {
     : -1;
 
   return (
-    <div className="aurora animate-aurora scanlines">
+    <div className="scanlines">
       <div className="section-shell py-10 sm:py-16">
         <Link
           to="/episodes"
@@ -101,13 +103,13 @@ function EpisodeDetail() {
 
         <p className="eyebrow animate-rise mt-8">Episode {episode.number}</p>
         <h1 className="animate-rise mt-3 max-w-3xl text-3xl sm:text-4xl md:text-5xl">
-          <span className="gradient-text animate-gradient">{episode.title}</span>
+          {episode.title}
         </h1>
 
         <div className="animate-rise mt-5 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2 text-primary">
             <Headphones className="h-4 w-4" aria-hidden />
-            {episode.guest} · {episode.guestRole} <SampleTag className="ml-1" />
+            {episode.guest}, {episode.guestRole} <SampleTag className="ml-1" />
           </span>
           <span className="inline-flex items-center gap-2">
             <Calendar className="h-4 w-4" aria-hidden />
@@ -127,7 +129,10 @@ function EpisodeDetail() {
 
         <div className="mt-8 max-w-3xl">
           {episode.youtubeId ? (
-            <YouTubeEmbed youtubeId={episode.youtubeId} title={`Ep ${episode.number}: ${episode.title}`} />
+            <YouTubeEmbed
+              youtubeId={episode.youtubeId}
+              title={`Ep ${episode.number}: ${episode.title}`}
+            />
           ) : (
             <EpisodeArtwork episode={episode} priority />
           )}
@@ -171,7 +176,7 @@ function EpisodeDetail() {
           <Reveal delay={100} className="glow-card rounded-2xl border border-border bg-card p-6">
             <div>
               <h2 className="flex items-center gap-2 text-xl">
-                <Clock className="h-5 w-5 text-violet" aria-hidden />
+                <Clock className="h-5 w-5 text-primary" aria-hidden />
                 Chapters
               </h2>
               <ul className="mt-4 space-y-3 text-sm">
@@ -189,7 +194,9 @@ function EpisodeDetail() {
                             active ? "bg-secondary" : ""
                           }`}
                         >
-                          <span className={`font-mono text-xs ${active ? "text-mint" : "text-primary"}`}>
+                          <span
+                            className={`font-mono text-xs ${active ? "text-mint" : "text-primary"}`}
+                          >
                             {c.time}
                           </span>
                           <span className={active ? "text-foreground" : "text-muted-foreground"}>
@@ -205,7 +212,6 @@ function EpisodeDetail() {
                     </li>
                   );
                 })}
-
               </ul>
             </div>
           </Reveal>
@@ -217,20 +223,22 @@ function EpisodeDetail() {
           <h2 className="text-2xl">Keep listening</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {more.map((e, i) => (
-                <Reveal key={e.slug} delay={i * 80}>
-                  <Link
-                    to="/episodes/$slug"
-                    params={{ slug: e.slug }}
-                    className="glow-card tilt-hover group block rounded-2xl border border-border bg-card p-5 hover:-translate-y-1 hover:border-primary hover:pixel-shadow-sm"
-                  >
-                    <p className="eyebrow">Episode {e.number}</p>
-                    <h3 className="mt-2 text-lg transition-colors group-hover:text-primary">
-                      {e.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{e.guest} · {e.duration}</p>
-                  </Link>
-                </Reveal>
-              ))}
+              <Reveal key={e.slug} delay={i * 80}>
+                <Link
+                  to="/episodes/$slug"
+                  params={{ slug: e.slug }}
+                  className="glow-card tilt-hover group block rounded-2xl border border-border bg-card p-5 hover:border-primary"
+                >
+                  <p className="eyebrow">Episode {e.number}</p>
+                  <h3 className="mt-2 text-lg transition-colors group-hover:text-primary">
+                    {e.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {e.guest}, {e.duration}
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>

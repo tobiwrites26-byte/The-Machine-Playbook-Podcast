@@ -1,14 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Loader2,
-  Mail,
-  Megaphone,
-  Mic,
-  Send,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, Mail, Megaphone, Mic, Send } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { supabase } from "@/integrations/supabase/client";
 import { sponsorContact } from "@/data/site";
@@ -22,7 +14,8 @@ export const Route = createFileRoute("/contact")({
         "Get in touch with The Money Playbook Podcast — listener questions, press and media requests, corrections, and collaboration ideas.",
       path: "/contact",
       ogTitle: "Contact The Money Playbook Podcast",
-      ogDescription: "Questions, press requests, corrections, or collaboration ideas — reach the team.",
+      ogDescription:
+        "Questions, press requests, corrections, or collaboration ideas — reach the team.",
     }),
   component: Contact,
 });
@@ -80,17 +73,9 @@ function Contact() {
   }
 
   return (
-    <div className="aurora animate-aurora">
+    <div className="">
       <div className="section-shell py-14 sm:py-20">
-        <p className="eyebrow animate-rise">
-          <span className="inline-block" aria-hidden>
-            ◆
-          </span>{" "}
-          Say hello
-        </p>
-        <h1 className="animate-rise mt-4 max-w-2xl text-4xl sm:text-5xl">
-          Got something to <span className="gradient-text animate-gradient">tell us?</span>
-        </h1>
+        <h1 className="animate-rise max-w-2xl text-4xl sm:text-5xl">Got something to tell us?</h1>
         <p className="mt-6 max-w-2xl text-muted-foreground">
           Questions about an episode, a correction, a press request, or an idea we should hear —
           this reaches the two of us directly. We read everything.
@@ -167,8 +152,8 @@ function Contact() {
               <button
                 type="submit"
                 disabled={state === "loading"}
-                className="animate-gradient hover-pop arcade-press inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-background hover:scale-105 disabled:opacity-70"
-                style={{ backgroundImage: "var(--gradient-hero)" }}
+                className="hover-pop arcade-press inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-70"
+                style={{ backgroundColor: "var(--primary)" }}
               >
                 {state === "loading" ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
@@ -200,7 +185,10 @@ function Contact() {
                 <p className="mt-2 text-sm text-muted-foreground">
                   Guest pitches have their own form so they do not get lost in here.
                 </p>
-                <Link to="/guest" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+                <Link
+                  to="/guest"
+                  className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
+                >
                   Pitch yourself or someone else →
                 </Link>
               </div>
@@ -212,7 +200,10 @@ function Contact() {
                 <p className="mt-2 text-sm text-muted-foreground">
                   Rates, formats, and an enquiry form live on the sponsor page.
                 </p>
-                <Link to="/sponsor" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+                <Link
+                  to="/sponsor"
+                  className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
+                >
                   See sponsorship options →
                 </Link>
               </div>

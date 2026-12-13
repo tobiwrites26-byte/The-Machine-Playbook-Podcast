@@ -5,7 +5,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { glossaryCategories, glossaryTerms, termSlug } from "@/data/glossary";
 import { pageHead } from "@/lib/seo";
 
-
 export const Route = createFileRoute("/glossary/")({
   head: () =>
     pageHead({
@@ -30,7 +29,7 @@ function Glossary() {
 
   const availableLetters = useMemo(
     () => new Set(glossaryTerms.map((t) => t.term[0]!.toUpperCase())),
-    []
+    [],
   );
 
   const filtered = useMemo(() => {
@@ -39,10 +38,7 @@ function Glossary() {
       .filter((t) => category === "All" || t.category === category)
       .filter((t) => !letter || t.term[0]!.toUpperCase() === letter)
       .filter(
-        (t) =>
-          !q ||
-          t.term.toLowerCase().includes(q) ||
-          t.definition.toLowerCase().includes(q)
+        (t) => !q || t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q),
       )
       .sort((a, b) => a.term.localeCompare(b.term));
   }, [query, category, letter]);
@@ -64,17 +60,12 @@ function Glossary() {
   };
 
   return (
-    <div className="aurora animate-aurora scanlines">
+    <div className="scanlines">
       <div className="section-shell py-14 sm:py-20">
-        <p className="eyebrow animate-rise">
-          <span className="inline-block" aria-hidden>◆</span> Money Dictionary
-        </p>
-        <h1 className="animate-rise mt-4 text-4xl sm:text-5xl">
-          The Finance <span className="gradient-text animate-gradient">Glossary</span>
-        </h1>
+        <h1 className="animate-rise text-4xl sm:text-5xl">The finance glossary</h1>
         <p className="animate-rise mt-4 max-w-2xl text-muted-foreground [animation-delay:120ms]">
-          Every money term, explained in plain language — no jargon, no gatekeeping.
-          Search, filter by topic, or browse A–Z.
+          Every money term, explained in plain language — no jargon, no gatekeeping. Search, filter
+          by topic, or browse A–Z.
         </p>
 
         {/* Search */}
@@ -135,9 +126,9 @@ function Glossary() {
                 aria-label={`Filter by letter ${l}`}
                 className={`flex h-8 w-8 items-center justify-center rounded-lg font-mono text-sm font-bold transition-all duration-200 ${
                   active
-                    ? "scale-110 bg-primary text-primary-foreground pixel-shadow-sm"
+                    ? " bg-primary text-primary-foreground "
                     : has
-                      ? "arcade-press bg-card text-foreground hover:-translate-y-0.5 hover:bg-secondary"
+                      ? "arcade-press bg-card text-foreground  hover:bg-secondary"
                       : "cursor-not-allowed text-muted-foreground/30"
                 }`}
               >
@@ -174,9 +165,7 @@ function Glossary() {
           <div className="mt-8 space-y-10">
             {grouped.map(([l, terms]) => (
               <section key={l} id={`letter-${l}`} className="cv-auto">
-                <h2 className="gradient-text animate-gradient font-display text-3xl font-bold">
-                  {l}
-                </h2>
+                <h2 className="font-display text-3xl">{l}</h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {terms.map((t, i) => (
                     <Reveal key={t.term} delay={i * 50} variant="zoom">
@@ -185,7 +174,7 @@ function Glossary() {
                         params={{ slug: termSlug(t.term) }}
                         className="block h-full"
                       >
-                        <article className="tilt-hover h-full rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-primary hover:pixel-shadow-sm">
+                        <article className="tilt-hover h-full rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-primary ">
                           <div className="flex items-start gap-3">
                             <span
                               className={`mt-1 h-8 w-1.5 shrink-0 rounded-full ${barColors[i % barColors.length]}`}
@@ -194,9 +183,7 @@ function Glossary() {
                               <h3 className="font-display text-lg font-semibold leading-snug">
                                 {t.term}
                               </h3>
-                              <p className="mt-1.5 text-sm text-muted-foreground">
-                                {t.definition}
-                              </p>
+                              <p className="mt-1.5 text-sm text-muted-foreground">{t.definition}</p>
                               <span className="mt-3 inline-block rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                                 {t.category}
                               </span>
@@ -205,7 +192,6 @@ function Glossary() {
                         </article>
                       </Link>
                     </Reveal>
-
                   ))}
                 </div>
               </section>

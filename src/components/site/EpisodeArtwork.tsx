@@ -28,11 +28,10 @@ export function EpisodeArtwork({ episode, className = "", priority = false }: Pr
       ) : (
         <div
           className="flex h-full w-full flex-col items-center justify-center gap-2 text-center"
-          style={{ backgroundImage: "var(--gradient-card)" }}
+          style={{ backgroundColor: "var(--secondary)" }}
           aria-hidden
         >
           <Headphones className="h-7 w-7 text-primary" />
-          <span className="eyebrow">Episode {episode.number}</span>
         </div>
       )}
     </div>

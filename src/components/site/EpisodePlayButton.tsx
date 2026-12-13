@@ -24,8 +24,8 @@ export function EpisodePlayButton({ episode, size = "lg" }: Props) {
     return (
       <button
         onClick={() => (isCurrent ? toggle() : play(episode))}
-        className={`hover-pop arcade-press inline-flex items-center gap-2 rounded-full font-semibold text-background ${pad}`}
-        style={{ backgroundImage: "var(--gradient-hero)" }}
+        className={`hover-pop arcade-press inline-flex items-center gap-2 rounded-full font-semibold text-primary-foreground ${pad}`}
+        style={{ backgroundColor: "var(--primary)" }}
       >
         <Play className={icon} aria-hidden />
         {isCurrent && playing ? "Pause" : size === "lg" ? "Play episode" : "Play"}
@@ -36,7 +36,7 @@ export function EpisodePlayButton({ episode, size = "lg" }: Props) {
   if (listenLinks.length > 0) {
     return (
       <>
-        <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-border px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
           <Clock className="h-3.5 w-3.5" aria-hidden />
           Audio coming soon
         </span>
@@ -46,8 +46,8 @@ export function EpisodePlayButton({ episode, size = "lg" }: Props) {
             href={l.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hover-pop arcade-press inline-flex items-center gap-2 rounded-full font-semibold text-background ${pad}`}
-            style={{ backgroundImage: "var(--gradient-hero)" }}
+            className={`hover-pop arcade-press inline-flex items-center gap-2 rounded-full font-semibold text-primary-foreground ${pad}`}
+            style={{ backgroundColor: "var(--primary)" }}
           >
             <l.icon className={icon} aria-hidden />
             Listen on {l.label}

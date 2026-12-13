@@ -16,7 +16,7 @@ export function Mascot({
       aria-hidden={decorative || undefined}
       loading="lazy"
       decoding="async"
-      className={`select-none drop-shadow-[0_18px_45px_rgba(1,172,101,0.35)] ${className}`}
+      className={`select-none ${className}`}
     />
   );
 }

@@ -21,14 +21,26 @@ import damilolaEsebameImg from "@/assets/hosts/damilola-esebame.png";
 const allListenLinks = [
   { label: "YouTube", href: "https://www.youtube.com/@TheMoneyPlaybookPodcast", icon: Youtube },
   { label: "Spotify", href: "#", icon: Music2 },
-  { label: "Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/the-money-playbook-podcast/id6808888683", icon: Podcast },
+  {
+    label: "Apple Podcasts",
+    href: "https://podcasts.apple.com/us/podcast/the-money-playbook-podcast/id6808888683",
+    icon: Podcast,
+  },
 ];
 
 const allSocialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/the-money-playbook-podcast/home/", icon: Linkedin },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/the-money-playbook-podcast/home/",
+    icon: Linkedin,
+  },
   { label: "X", href: "#", icon: XIcon },
   { label: "Facebook", href: "#", icon: Facebook },
-  { label: "Instagram", href: "https://www.instagram.com/themoneyplaybookpodcast?utm_source=qr", icon: Instagram },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/themoneyplaybookpodcast?utm_source=qr",
+    icon: Instagram,
+  },
   { label: "TikTok", href: "#", icon: TikTokIcon },
 ];
 
@@ -95,17 +107,17 @@ export const hosts = [
 
 export const reasons = [
   {
-    title: "Numbers, Not Vibes",
+    title: "Numbers, not vibes",
     body: "Every episode ends with concrete figures, frameworks, and next steps you can apply this month.",
     icon: Calculator,
   },
   {
-    title: "The Full Money Spectrum",
+    title: "The full money spectrum",
     body: "Budgeting and debt through investing, business cash flow, taxes, and generational wealth.",
     icon: Compass,
   },
   {
-    title: "Learn From Practitioners",
+    title: "Learn from practitioners",
     body: "Guests who manage real money: founders, fund managers, advisors, and people who rebuilt after loss.",
     icon: Users,
   },
@@ -169,7 +181,7 @@ export const sponsorTiers = [
     blurb: "Presenting sponsor across a full season, on every placement.",
     perks: [
       "Pre-roll + mid-roll on every episode",
-      "\"Presented by\" billing on episode pages",
+      '"Presented by" billing on episode pages',
       "Dedicated newsletter feature",
       "Custom segment or listener offer",
     ],

@@ -24,7 +24,10 @@ type EpisodeSearch = {
  */
 function normaliseValue(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
-  const cleaned = value.replace(/[/\\]+$/, "").replace(/^[/\\]+/, "").trim();
+  const cleaned = value
+    .replace(/[/\\]+$/, "")
+    .replace(/^[/\\]+/, "")
+    .trim();
   return cleaned.length > 0 ? cleaned : undefined;
 }
 
@@ -55,13 +58,13 @@ export const Route = createFileRoute("/episodes/")({
   // restricted to real topic labels, so mutated URLs collapse back onto a
   // canonical one instead of producing infinite new permutations.
   validateSearch: (search: Record<string, unknown>): EpisodeSearch => {
-    const rawTopic = normaliseValue(search['topic']);
+    const rawTopic = normaliseValue(search["topic"]);
     const topic = rawTopic && knownEpisodeTopics.includes(rawTopic) ? rawTopic : undefined;
     return cleanSearch({
-      q: normaliseValue(search['q']),
+      q: normaliseValue(search["q"]),
       topic,
-      sort: normaliseValue(search['sort']) === "oldest" ? "oldest" : undefined,
-      page: Math.max(1, Math.floor(Number(search['page'] ?? 1)) || 1),
+      sort: normaliseValue(search["sort"]) === "oldest" ? "oldest" : undefined,
+      page: Math.max(1, Math.floor(Number(search["page"] ?? 1)) || 1),
     });
   },
 
@@ -106,12 +109,9 @@ function Episodes() {
   const hasMore = shown.length < filtered.length;
 
   return (
-    <div className="aurora animate-aurora">
+    <div className="">
       <div className="section-shell py-14 sm:py-20">
-        <p className="eyebrow animate-rise"><span className="inline-block" aria-hidden>◆</span> The archive</p>
-        <h1 className="animate-rise mt-4 text-4xl sm:text-5xl">
-          <span className="gradient-text animate-gradient">Episodes</span>
-        </h1>
+        <h1 className="animate-rise text-4xl sm:text-5xl">Episodes</h1>
         <div className="mt-6 flex flex-wrap gap-3">
           {listenLinks.map((l) => (
             <a
@@ -119,7 +119,7 @@ function Episodes() {
               href={l.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="animate-pop hover-pop inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+              className="animate-pop hover-pop inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-primary hover:text-primary"
             >
               <l.icon className="h-4 w-4" aria-hidden />
               {l.label}
@@ -162,7 +162,9 @@ function Episodes() {
                 to="/episodes"
                 search={cleanSearch({ q, sort })}
                 className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
-                  topic ? "border-border text-muted-foreground hover:border-primary" : "border-primary text-primary"
+                  topic
+                    ? "border-border text-muted-foreground hover:border-primary"
+                    : "border-primary text-primary"
                 }`}
               >
                 All
@@ -219,8 +221,8 @@ function Episodes() {
             <Link
               to="/episodes"
               search={{}}
-              className="hover-pop mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-background"
-              style={{ backgroundImage: "var(--gradient-hero)" }}
+              className="hover-pop mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+              style={{ backgroundColor: "var(--primary)" }}
             >
               Clear filters
             </Link>
@@ -229,7 +231,7 @@ function Episodes() {
           <div className="mt-6 space-y-4">
             {shown.map((ep, i) => (
               <Reveal key={ep.slug} delay={i * 60} variant={i % 2 === 0 ? "left" : "right"}>
-                <article className="glow-card group flex flex-col gap-5 rounded-2xl border border-border bg-card p-5 hover:-translate-y-1 hover:border-primary hover:pixel-shadow-sm sm:p-6 md:flex-row md:items-start md:gap-8">
+                <article className="glow-card group flex flex-col gap-5 rounded-2xl border border-border bg-card p-5 hover:border-primary sm:p-6 md:flex-row md:items-start md:gap-8">
                   <Link
                     to="/episodes/$slug"
                     params={{ slug: ep.slug }}
@@ -283,7 +285,7 @@ function Episodes() {
                       <Link
                         to="/episodes/$slug"
                         params={{ slug: ep.slug }}
-                        className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground transition-colors hover:text-primary"
+                        className="text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
                       >
                         Show notes →
                       </Link>

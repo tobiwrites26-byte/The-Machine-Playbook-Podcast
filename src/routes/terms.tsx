@@ -126,18 +126,10 @@ function Terms() {
   const [active, setActive] = useState<string>(sections[0]!.id);
 
   return (
-    <div className="aurora animate-aurora scanlines">
+    <div className="scanlines">
       <div className="section-shell py-14 sm:py-20">
-        <p className="eyebrow animate-rise">
-          <span className="inline-block" aria-hidden>
-            ◆
-          </span>{" "}
-          The fine print
-        </p>
-        <h1 className="animate-rise mt-4 text-4xl sm:text-5xl">
-          Terms of <span className="gradient-text animate-gradient">Service</span>
-        </h1>
-        <p className="mt-4 flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-muted-foreground">
+        <h1 className="animate-rise text-4xl sm:text-5xl">Terms of service</h1>
+        <p className="mt-4 flex items-center gap-2 font-mono text-sm text-muted-foreground">
           <Sparkles className="h-4 w-4 text-primary" aria-hidden />
           Last Updated: September 2026
         </p>
@@ -146,9 +138,7 @@ function Terms() {
           {/* Sticky mini ToC */}
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-1">
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                On this page
-              </p>
+              <p className="mb-3 font-mono text-xs text-muted-foreground">On this page</p>
               <nav className="space-y-1 text-sm">
                 {sections.map((s) => {
                   const isActive = active === s.id;
@@ -177,9 +167,11 @@ function Terms() {
             <Reveal variant="up">
               <div className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
                 <p className="text-muted-foreground">
-                  Welcome to <span className="font-semibold text-foreground">The Money Playbook Podcast</span>. By
-                  accessing our website, listening to the podcast, subscribing to our content, or interacting with any
-                  of our platforms, you agree to the following Terms of Service. Please read them carefully.
+                  Welcome to{" "}
+                  <span className="font-semibold text-foreground">The Money Playbook Podcast</span>.
+                  By accessing our website, listening to the podcast, subscribing to our content, or
+                  interacting with any of our platforms, you agree to the following Terms of
+                  Service. Please read them carefully.
                 </p>
               </div>
             </Reveal>
@@ -200,9 +192,7 @@ function Terms() {
                           <Icon className="h-5 w-5" aria-hidden />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                            Section {s.num}
-                          </p>
+                          <p className="font-mono text-xs text-muted-foreground">Section {s.num}</p>
                           <h2 className="text-xl font-semibold tracking-tight">{s.title}</h2>
                         </div>
                       </header>
@@ -216,7 +206,7 @@ function Terms() {
             </div>
 
             <Reveal variant="up">
-              <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/10 to-transparent p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-primary/40 bg-primary/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <div className="flex items-center gap-3">
                   <BookOpen className="h-6 w-6 text-primary" aria-hidden />
                   <p className="text-sm text-muted-foreground">
@@ -225,7 +215,7 @@ function Terms() {
                 </div>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform duration-300 "
                 >
                   <Mail className="h-4 w-4" aria-hidden />
                   {CONTACT_EMAIL}

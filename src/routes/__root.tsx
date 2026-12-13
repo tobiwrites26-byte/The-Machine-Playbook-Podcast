@@ -20,8 +20,6 @@ import { ConsentProvider, useConsent } from "@/lib/consent";
 import { NotFoundPage } from "../components/site/NotFoundPage";
 import { FEED_URL, SITE_NAME } from "@/lib/seo";
 
-
-
 function NotFoundComponent() {
   return <NotFoundPage />;
 }
@@ -75,20 +73,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Weekly conversations about building, growing, and keeping wealth.",
       },
       { property: "og:type", content: "website" },
+      { name: "theme-color", content: "#08130f" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        // Narrow axes + weights: much smaller font payload than the full
-        // optical-size/width variable ranges, with identical rendering here.
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Outfit:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       {
@@ -97,7 +88,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: SITE_NAME,
         href: FEED_URL,
       },
-
     ],
   }),
 
@@ -128,8 +118,7 @@ function AppLayout() {
 
   // Layout-driven clearance: reserve exactly as much space as the fixed bars
   // that are actually on screen, so nothing is hidden behind them.
-  const bottomInset =
-    (playerVisible ? PLAYER_BAR_HEIGHT : 0) + (bannerOpen ? 180 : 0);
+  const bottomInset = (playerVisible ? PLAYER_BAR_HEIGHT : 0) + (bannerOpen ? 180 : 0);
 
   return (
     <div className="flex min-h-screen flex-col">

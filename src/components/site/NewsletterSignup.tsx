@@ -34,13 +34,12 @@ export function NewsletterSignup() {
 
   return (
     <div
-      className="animate-gradient relative overflow-hidden rounded-3xl p-6 sm:p-10"
-      style={{ backgroundImage: "var(--gradient-violet)" }}
+      className="relative overflow-hidden rounded-2xl p-6 sm:p-10"
+      style={{ backgroundColor: "var(--violet)" }}
     >
-      <div className="relative max-w-xl text-background">
-        <p className="font-mono text-xs uppercase tracking-[0.24em] opacity-80">The drop</p>
-        <h2 className="mt-3 text-2xl sm:text-3xl">Get every episode in your inbox</h2>
-        <p className="mt-3 text-sm opacity-90">
+      <div className="relative max-w-xl text-white">
+        <h2 className="text-2xl sm:text-3xl">Get every episode in your inbox</h2>
+        <p className="mt-3">
           One email a week: the new episode, the key numbers, and the one move to make.
         </p>
 
@@ -83,7 +82,7 @@ export function NewsletterSignup() {
             </button>
           </form>
         )}
-        {error && <p className="mt-3 text-sm font-medium text-background/90">{error}</p>}
+        {error && <p className="mt-3 font-medium text-white">{error}</p>}
       </div>
     </div>
   );

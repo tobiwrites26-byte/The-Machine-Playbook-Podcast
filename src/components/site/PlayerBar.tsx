@@ -150,7 +150,20 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       seek,
       skip,
     }),
-    [current, playing, loading, error, currentTime, duration, play, playAt, toggle, close, seek, skip],
+    [
+      current,
+      playing,
+      loading,
+      error,
+      currentTime,
+      duration,
+      play,
+      playAt,
+      toggle,
+      close,
+      seek,
+      skip,
+    ],
   );
 
   return (
@@ -203,7 +216,7 @@ function PlayerBar() {
   return (
     <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 animate-rise px-2 sm:px-3">
       <div className="section-shell !py-0">
-        <div className="glow-card pixel-shadow-sm flex items-center gap-2 rounded-2xl border border-border bg-card/95 p-2.5 shadow-lg backdrop-blur sm:gap-4 sm:p-3">
+        <div className="glow-card flex items-center gap-2 rounded-2xl border border-border bg-card/95 p-2.5 sm:gap-4 sm:p-3">
           <button
             onClick={() => skip(-15)}
             aria-label="Back 15 seconds"
@@ -215,8 +228,8 @@ function PlayerBar() {
           <button
             onClick={toggle}
             aria-label={playing ? "Pause episode" : "Play episode"}
-            className="hover-pop arcade-press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-background"
-            style={{ backgroundImage: "var(--gradient-hero)" }}
+            className="hover-pop arcade-press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary-foreground"
+            style={{ backgroundColor: "var(--primary)" }}
           >
             {loading ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
@@ -238,7 +251,8 @@ function PlayerBar() {
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{current.title}</p>
             <p className="truncate text-xs text-muted-foreground">
-              Episode {current.number}{current.guest ? ` · ${current.guest}` : ""}
+              Episode {current.number}
+              {current.guest ? ` with ${current.guest}` : ""}
             </p>
 
             {error ? (
@@ -255,7 +269,7 @@ function PlayerBar() {
                   <div className="pointer-events-none absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-secondary">
                     <div
                       className="h-full rounded-full"
-                      style={{ width: `${progress}%`, backgroundImage: "var(--gradient-hero)" }}
+                      style={{ width: `${progress}%`, backgroundColor: "var(--primary)" }}
                     />
                   </div>
                   <input

@@ -6,13 +6,7 @@ import { sponsorTiers } from "@/data/site";
 const inputClass =
   "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/30";
 
-const budgets = [
-  "Under $1,000",
-  "$1,000 – $5,000",
-  "$5,000 – $15,000",
-  "$15,000+",
-  "Not sure yet",
-];
+const budgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"];
 
 export function SponsorEnquiryForm() {
   const [company, setCompany] = useState("");
@@ -164,8 +158,8 @@ export function SponsorEnquiryForm() {
       <button
         type="submit"
         disabled={state === "loading"}
-        className="animate-gradient hover-pop arcade-press inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-background hover:scale-105 disabled:opacity-70"
-        style={{ backgroundImage: "var(--gradient-hero)" }}
+        className="hover-pop arcade-press inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-70"
+        style={{ backgroundColor: "var(--primary)" }}
       >
         {state === "loading" ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden />

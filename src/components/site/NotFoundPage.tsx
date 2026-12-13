@@ -13,7 +13,7 @@ const navItems = [
 
 export function NotFoundPage() {
   return (
-    <div className="aurora animate-aurora scanlines relative flex min-h-[78vh] items-center px-4 py-16 sm:py-20">
+    <div className="scanlines relative flex min-h-[78vh] items-center px-4 py-16 sm:py-20">
       <div className="section-shell grid items-center gap-10 lg:grid-cols-2">
         {/* Copy */}
         <div className="order-2 text-center lg:order-1 lg:text-left">
@@ -21,9 +21,7 @@ export function NotFoundPage() {
             <span className="text-2xl text-coral" aria-hidden>
               ▶
             </span>
-            <span className="font-mono text-sm uppercase tracking-[0.3em] text-mint">
-              Signal Lost
-            </span>
+            <span className="font-mono text-sm text-mint">Signal Lost</span>
             <span className="text-2xl text-coral" aria-hidden>
               ◀
             </span>
@@ -33,8 +31,8 @@ export function NotFoundPage() {
             This page dropped out of the market
           </h1>
           <p className="mx-auto mt-4 max-w-md text-sm text-muted-foreground sm:text-base lg:mx-0">
-            The link you followed led nowhere — like a stock with no ticker. Let's
-            get you back to something that pays off.
+            The link you followed led nowhere — like a stock with no ticker. Let's get you back to
+            something that pays off.
           </p>
 
           {/* Equalizer glitch bar */}
@@ -49,11 +47,7 @@ export function NotFoundPage() {
                 style={{
                   height: `${h}px`,
                   background:
-                    i % 3 === 0
-                      ? "var(--mint)"
-                      : i % 3 === 1
-                        ? "var(--violet)"
-                        : "var(--coral)",
+                    i % 3 === 0 ? "var(--mint)" : i % 3 === 1 ? "var(--violet)" : "var(--coral)",
                   animationDelay: `${i * 0.12}s`,
                 }}
               />
@@ -64,7 +58,7 @@ export function NotFoundPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Link
               to="/"
-              className="arcade-press hover-pop inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:scale-105"
+              className="arcade-press hover-pop inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all"
             >
               <Home className="h-4 w-4" />
               Go home
@@ -80,15 +74,13 @@ export function NotFoundPage() {
 
           {/* Quick links grid */}
           <nav className="mt-10">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-              Quick warp
-            </p>
+            <p className="font-mono text-xs text-muted-foreground">Quick warp</p>
             <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
               {navItems.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="arcade-press hover-pop rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                  className="arcade-press hover-pop rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-all hover:border-primary hover:text-primary"
                 >
                   {item.label}
                 </Link>

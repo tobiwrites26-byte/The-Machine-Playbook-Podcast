@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Instagram, Play, Quote, Sparkles } from "lucide-react";
+import { ArrowRight, Instagram, Play } from "lucide-react";
 import { SampleNotice, SampleTag } from "@/components/site/SampleNotice";
 import { Reveal } from "@/components/site/Reveal";
 import { Mascot } from "@/components/site/Mascot";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
-import { episodeIcons, hosts, listenLinks, reasons, stats, testimonials } from "@/data/site";
+import { hosts, listenLinks, reasons, stats, testimonials } from "@/data/site";
 import { getEpisodes } from "@/data/episodes";
 import { EpisodeArtwork } from "@/components/site/EpisodeArtwork";
 import { FEED_URL, SITE_NAME, SITE_URL, absoluteUrl, pageHead } from "@/lib/seo";
@@ -48,287 +48,212 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-
-const tickerItems = [
-  "Cash flow",
-  "Investing",
-  "Debt payoff",
-  "Side income",
-  "Taxes",
-  "Business money",
-  "Wealth building",
-  "Money mindset",
-];
-
-const accents = [
-  { eyebrow: "text-mint", bar: "bg-mint", border: "hover:border-mint" },
-  { eyebrow: "text-violet", bar: "bg-violet", border: "hover:border-violet" },
-  { eyebrow: "text-coral", bar: "bg-coral", border: "hover:border-coral" },
-] as const;
-
 function Home() {
   const { episodes } = Route.useLoaderData();
+  const [latest, ...earlier] = episodes;
   return (
     <div>
       {/* Hero */}
-      <section className="aurora animate-aurora scanlines relative overflow-hidden">
-        <div className="section-shell relative py-14 sm:py-20 md:py-24">
-          <p className="eyebrow animate-rise">
-            <span className="inline-block" aria-hidden>◆</span> New episode every week
-          </p>
-          <h1 className="animate-rise mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl md:text-6xl lg:max-w-[62%] xl:max-w-3xl [animation-delay:120ms]">
-            The weekly playbook for building, growing, and{" "}
-            <span className="relative inline-block">
-              <span className="gradient-text animate-gradient">keeping money</span>
-              <span
-                className="animate-draw absolute -bottom-1 left-0 block h-1 w-full rounded-full"
-                style={{ backgroundImage: "var(--gradient-hero)" }}
-                aria-hidden
-              />
-            </span>
+      <section className="relative overflow-hidden">
+        <div className="section-shell relative py-16 sm:py-24 md:py-28">
+          <h1 className="animate-rise max-w-3xl text-[2.5rem] leading-[1.05] sm:text-6xl lg:max-w-[62%] xl:max-w-3xl">
+            The weekly playbook for building, growing and{" "}
+            <span className="ledger-mark">keeping money</span>
           </h1>
-          <p className="animate-rise mt-6 max-w-2xl text-lg text-muted-foreground [animation-delay:260ms]">
-            Honest conversations with the people who manage real money — founders, investors,
-            advisors, and everyday earners rewriting their financial story.
+          <p className="animate-rise mt-6 max-w-[60ch] text-lg text-muted-foreground [animation-delay:80ms]">
+            A new episode every week. Honest conversations with founders, investors, advisors and
+            everyday earners who manage real money, and what they would tell you to do next.
           </p>
-          <div className="animate-rise mt-8 flex flex-wrap items-center gap-3 [animation-delay:380ms]">
-            <span className="text-sm text-muted-foreground">Listen on:</span>
-            {listenLinks.map((l, i) => (
+          <div className="animate-rise mt-8 flex flex-wrap items-center gap-3 [animation-delay:160ms]">
+            <span className="text-muted-foreground">Listen on</span>
+            {listenLinks.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
-                style={{ animationDelay: `${500 + i * 120}ms` }}
-                className={`animate-pop hover-pop arcade-press group/link inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105 ${
-                  i === 0
-                    ? "hover:border-coral hover:text-coral"
-                    : i === 1
-                      ? "hover:border-mint hover:text-mint"
-                      : "hover:border-violet hover:text-violet"
-                }`}
+                className="hover-pop arcade-press inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary"
               >
-                <l.icon
-                  className="h-4 w-4 transition-transform duration-500 group-hover/link:rotate-12 group-hover/link:scale-125"
-                  aria-hidden
-                />
+                <l.icon className="h-4 w-4" aria-hidden />
                 {l.label}
               </a>
             ))}
-          </div>
-          <div className="animate-rise mt-5 [animation-delay:620ms]">
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow The Money Playbook Podcast on Instagram"
-              className="sheen hover-pop arcade-press group/ig inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-foreground transition-transform duration-300 hover:scale-105"
-              style={{ backgroundImage: "linear-gradient(90deg, #C4F582, #01AC65)" }}
+              className="hover-pop inline-flex min-h-11 items-center gap-2 px-2 py-2 text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
             >
-              <Instagram
-                className="h-4 w-4 transition-transform duration-500 group-hover/ig:rotate-[14deg] group-hover/ig:scale-125"
-                aria-hidden
-              />
+              <Instagram className="h-4 w-4" aria-hidden />
               Follow on Instagram
             </a>
           </div>
-          <div
-            className="animate-halo pointer-events-none absolute -right-10 top-16 hidden h-56 w-56 rounded-full blur-2xl md:block"
-            style={{ backgroundImage: "var(--gradient-violet)" }}
-            aria-hidden
-          />
-          <div className="pointer-events-none absolute -right-4 top-6 hidden h-72 w-auto lg:block lg:right-4 lg:h-96">
-            <Mascot
-              decorative
-              className="animate-bob pointer-events-none h-full w-auto"
-            />
-          </div>
-          <div
-            className="pointer-events-none absolute right-24 top-10 hidden h-3 w-3 bg-primary md:block"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute right-40 top-40 hidden h-2 w-2 bg-coral [animation-delay:1.2s] md:block"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute right-10 top-56 hidden h-2.5 w-2.5 bg-violet [animation-delay:2.4s] md:block"
-            aria-hidden
-          />
-
-        </div>
-
-        {/* Ticker */}
-        <div className="border-y border-border/60 bg-card/40 py-3">
-          <div className="section-shell flex flex-wrap justify-center gap-x-8 gap-y-2">
-            {tickerItems.map((t, i) => (
-              <span
-                key={`${t}-${i}`}
-                className="whitespace-nowrap text-sm uppercase tracking-[0.2em] text-muted-foreground"
-              >
-                {t} <span className="text-primary">◆</span>
-              </span>
-            ))}
+          <div className="pointer-events-none absolute -right-4 top-10 hidden h-72 w-auto lg:block lg:right-4 lg:h-96">
+            <Mascot decorative className="pointer-events-none h-full w-auto" />
           </div>
         </div>
       </section>
 
       {/* Episodes */}
       <section className="section-shell py-14 sm:py-20">
-        <Reveal as="h2" className="text-2xl sm:text-3xl">Recent Conversations</Reveal>
+        <Reveal as="h2" className="text-2xl sm:text-3xl">
+          Latest episodes
+        </Reveal>
         <SampleNotice className="mt-5">
-          Sample content — the show hasn't launched yet. These are illustrative examples, not real
+          Sample content: the show hasn't launched yet. These are illustrative examples, not real
           episodes, and the guests named are not real guests.
         </SampleNotice>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-          {episodes.map((ep, i) => {
-            const accent = accents[i % accents.length]!;
-            const EpIcon = episodeIcons[i % episodeIcons.length]!;
-            return (
-              <Reveal key={ep.slug} delay={i * 90}>
-              <article
-                className={`glow-card group tilt-hover rounded-2xl border border-border bg-card p-6 hover:-translate-y-1 hover:pixel-shadow ${accent.border}`}
-              >
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  style={{ backgroundImage: "var(--gradient-card)" }}
-                  aria-hidden
-                />
-                <div className="relative">
-                  <EpisodeArtwork episode={ep} className="mb-5" />
-                  <div className="flex items-center gap-2">
-                    <EpIcon className={`h-4 w-4 ${accent.eyebrow}`} aria-hidden />
-                    <p className={`eyebrow ${accent.eyebrow}`}>Episode {ep.number}</p>
-                  </div>
-                  <h3 className="mt-3 text-xl transition-colors group-hover:text-primary">
-                    {ep.title}
-                  </h3>
-                  <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-primary">
-                    {ep.guest} <SampleTag />
-                  </p>
-                  <p className="mt-3 text-sm text-muted-foreground">{ep.blurb}</p>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {latest && (
+            <Reveal className="md:col-span-2 md:row-span-2">
+              <article className="glow-card tilt-hover group h-full rounded-2xl border border-border bg-card p-6 sm:p-8">
+                <EpisodeArtwork episode={latest} className="mb-6" priority />
+                <p className="eyebrow">Episode {latest.number}, the newest</p>
+                <h3 className="mt-2 text-2xl sm:text-3xl">
+                  <Link
+                    to="/episodes/$slug"
+                    params={{ slug: latest.slug }}
+                    className="hover:text-primary"
+                  >
+                    {latest.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 flex flex-wrap items-center gap-2 text-muted-foreground">
+                  With {latest.guest} <SampleTag />
+                </p>
+                <p className="mt-4 max-w-[60ch]">{latest.blurb}</p>
+                <Link
+                  to="/episodes/$slug"
+                  params={{ slug: latest.slug }}
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground arcade-press"
+                >
+                  <Play className="h-4 w-4" aria-hidden />
+                  Listen to episode {latest.number}
+                </Link>
+              </article>
+            </Reveal>
+          )}
+          {earlier.map((ep, i) => (
+            <Reveal key={ep.slug} delay={(i + 1) * 60}>
+              <article className="glow-card tilt-hover group h-full rounded-2xl border border-border bg-card p-6">
+                <p className="eyebrow">Episode {ep.number}</p>
+                <h3 className="mt-2 text-xl">
                   <Link
                     to="/episodes/$slug"
                     params={{ slug: ep.slug }}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground"
+                    className="hover:text-primary"
                   >
-                    <Play className="h-4 w-4" aria-hidden />
-                    Episode details
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                    {ep.title}
                   </Link>
-                </div>
+                </h3>
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  With {ep.guest} <SampleTag />
+                </p>
+                <p className="mt-3 text-muted-foreground">{ep.blurb}</p>
+                <Link
+                  to="/episodes/$slug"
+                  params={{ slug: ep.slug }}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+                >
+                  Episode details
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
               </article>
-              </Reveal>
-            );
-          })}
+            </Reveal>
+          ))}
         </div>
       </section>
 
       {/* Stats */}
       <section className="section-shell py-6 sm:py-10">
         <SampleNotice className="mb-6">
-          Sample content — these audience figures are illustrative placeholders pending launch, not
+          Sample content: these audience figures are illustrative placeholders pending launch, not
           verified numbers.
         </SampleNotice>
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
-          {stats.map((s, i) => (
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt className="text-muted-foreground">{s.label}</dt>
+              <dd className="mt-1 text-5xl font-bold tabular-nums">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section-shell py-14 sm:py-20">
+        <Reveal as="h2" className="text-2xl sm:text-3xl">
+          What listeners say
+        </Reveal>
+        <SampleNotice className="mt-5">
+          Sample content: the show hasn't launched yet. These quotes are illustrative examples
+          written by us, not real listeners, and nobody named here has endorsed the show.
+        </SampleNotice>
+        <div className="mt-10 grid gap-10 md:grid-cols-3">
+          {testimonials.map((t, i) => (
             <Reveal
-              key={s.label}
-              delay={i * 80}
-              className="glow-card hover-pop rounded-2xl border border-border/60 bg-secondary p-6 text-center hover:-translate-y-1 hover:border-primary hover:pixel-shadow-sm"
+              as="figure"
+              key={t.name}
+              delay={i * 60}
+              className={i === 0 ? "md:col-span-3" : ""}
             >
-              <div>
-                <p className="gradient-text animate-gradient text-4xl font-extrabold">{s.value}</p>
-                <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                  {s.label}
-                </p>
-              </div>
+              <blockquote
+                className={`font-display [hanging-punctuation:first] ${
+                  i === 0
+                    ? "max-w-[30ch] text-3xl leading-snug sm:text-4xl"
+                    : "text-xl leading-snug"
+                }`}
+              >
+                “{t.quote}”
+              </blockquote>
+              <figcaption className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                <span className="font-semibold">{t.name}</span>
+                <span className="text-muted-foreground">{t.role}</span>
+                <SampleTag />
+              </figcaption>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section-shell py-10 sm:py-16">
-        <Reveal as="h2" className="text-2xl sm:text-3xl">What Listeners Say</Reveal>
-        <SampleNotice className="mt-5">
-          Sample content — the show hasn't launched yet. These quotes are illustrative examples
-          written by us, not real listeners, and nobody named here has endorsed the show.
-        </SampleNotice>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-          {testimonials.map((t, i) => {
-            const accent = accents[i % accents.length]!;
-            return (
-              <Reveal
-                key={t.name}
-                delay={i * 90}
-                className="glow-card group tilt-hover rounded-2xl border border-border bg-card p-6 hover:-translate-y-1 hover:border-primary"
-              >
-                <div>
-                  <Quote className={`h-6 w-6 ${accent.eyebrow}`} aria-hidden />
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">"{t.quote}"</p>
-                  <div className={`mt-5 h-1.5 w-10 rounded-full ${accent.bar} transition-all duration-300 group-hover:w-16`} />
-                  <p className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
-                    {t.name} <SampleTag />
-                  </p>
-                  <p className="text-xs text-muted-foreground">{t.role}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Why listen */}
-      <section className="section-shell py-10 sm:py-16">
-        <Reveal as="h2" className="text-2xl sm:text-3xl">Why Listen?</Reveal>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-          {reasons.map((r, i) => {
-            const accent = accents[i % accents.length]!;
-            const ReasonIcon = r.icon;
-            return (
-              <Reveal key={r.title} delay={i * 90} className="glow-card tilt-hover group rounded-2xl border border-border/60 bg-secondary p-6 hover:-translate-y-1 hover:border-primary">
-              <div>
-                <ReasonIcon className={`h-6 w-6 ${accent.eyebrow}`} aria-hidden />
-                <div
-                  className={`mt-4 h-1.5 w-12 rounded-full ${accent.bar} transition-all duration-300 group-hover:w-20`}
-                />
-                <h3 className="mt-4 text-lg">{r.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{r.body}</p>
+      <section className="bg-secondary py-14 sm:py-20">
+        <div className="section-shell grid gap-10 md:grid-cols-[1fr_2fr]">
+          <Reveal as="h2" className="text-2xl sm:text-3xl">
+            Why listen
+          </Reveal>
+          <dl className="grid gap-8">
+            {reasons.map((r) => (
+              <div key={r.title}>
+                <dt className="font-display text-xl">{r.title}</dt>
+                <dd className="mt-2 max-w-[60ch] text-muted-foreground">{r.body}</dd>
               </div>
-              </Reveal>
-            );
-          })}
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* Newsletter */}
-      <Reveal as="section" className="section-shell py-10 sm:py-16">
+      <Reveal as="section" className="section-shell py-14 sm:py-20">
         <NewsletterSignup />
       </Reveal>
 
       {/* CTA */}
-      <Reveal as="section" className="section-shell py-10 sm:py-16">
-        <div
-          className="animate-gradient relative overflow-hidden rounded-3xl p-6 sm:p-10"
-          style={{ backgroundImage: "var(--gradient-hero)" }}
-        >
-          <div className="relative max-w-2xl text-background">
-            <h2 className="text-2xl sm:text-3xl">Got a money story worth telling?</h2>
-            <p className="mt-3 opacity-90">
-              Founders, investors, advisors, and people who have rebuilt their finances — we want
-              to hear from you.
-            </p>
-            <Link
-              to="/guest"
-              className="mt-6 inline-block rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground transition-transform duration-300 hover:scale-105"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Sparkles className="h-4 w-4" aria-hidden />
-                Pitch yourself
-              </span>
-            </Link>
-          </div>
+      <section className="section-shell pb-16 sm:pb-24">
+        <div className="rounded-2xl border border-border bg-card p-6 sm:p-10">
+          <h2 className="text-2xl sm:text-3xl">Got a money story worth telling?</h2>
+          <p className="mt-3 max-w-[60ch] text-muted-foreground">
+            Founders, investors, advisors and people who have rebuilt their finances: we want to
+            hear from you.
+          </p>
+          <Link
+            to="/guest"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-6 py-3 text-sm font-semibold hover:border-primary hover:text-primary"
+          >
+            Pitch yourself as a guest
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
-      </Reveal>
+      </section>
     </div>
   );
 }

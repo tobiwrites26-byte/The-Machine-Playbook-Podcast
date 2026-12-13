@@ -10,7 +10,11 @@ export const Route = createFileRoute("/glossary/$slug")({
     const term = findTermBySlug(params.slug);
     if (!term) throw notFound();
     const episodes = await getEpisodes();
-    return { term, related: relatedTerms(term), mentioned: episodesMentioning(term.term, episodes) };
+    return {
+      term,
+      related: relatedTerms(term),
+      mentioned: episodesMentioning(term.term, episodes),
+    };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
@@ -68,17 +72,14 @@ function episodesMentioning(term: string, episodes: Episode[]) {
     `(^|[^a-z0-9])${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(s|es)?($|[^a-z0-9])`,
     "i",
   );
-  return episodes.filter((e) =>
-    [e.title, e.blurb, ...e.notes].some((text) => pattern.test(text)),
-  );
+  return episodes.filter((e) => [e.title, e.blurb, ...e.notes].some((text) => pattern.test(text)));
 }
-
 
 function TermPage() {
   const { term, related, mentioned } = Route.useLoaderData();
 
   return (
-    <div className="aurora animate-aurora scanlines">
+    <div className="scanlines">
       <div className="section-shell py-10 sm:py-16">
         <Link
           to="/glossary"
@@ -88,14 +89,9 @@ function TermPage() {
           Full glossary
         </Link>
 
-        <p className="eyebrow animate-rise mt-8">
-          <span className="inline-block" aria-hidden>
-            ◆
-          </span>{" "}
-          {term.category}
-        </p>
+        <p className="eyebrow animate-rise mt-8">{term.category}</p>
         <h1 className="animate-rise mt-3 max-w-3xl text-3xl sm:text-4xl md:text-5xl">
-          <span className="gradient-text animate-gradient">{term.term}</span>
+          {term.term}
         </h1>
 
         <Reveal variant="up">
@@ -118,7 +114,7 @@ function TermPage() {
                     key={e.slug}
                     to="/episodes/$slug"
                     params={{ slug: e.slug }}
-                    className="tilt-hover rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-primary hover:pixel-shadow-sm"
+                    className="tilt-hover rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-primary "
                   >
                     <p className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
                       <Headphones className="h-3.5 w-3.5" aria-hidden />
@@ -145,7 +141,7 @@ function TermPage() {
                     key={t.term}
                     to="/glossary/$slug"
                     params={{ slug: termSlug(t.term) }}
-                    className="tilt-hover rounded-2xl border border-border bg-card p-4 transition-all duration-300 hover:border-primary hover:pixel-shadow-sm"
+                    className="tilt-hover rounded-2xl border border-border bg-card p-4 transition-all duration-300 hover:border-primary "
                   >
                     <p className="font-display font-semibold leading-snug">{t.term}</p>
                     <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">

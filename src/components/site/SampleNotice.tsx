@@ -29,7 +29,7 @@ export function SampleTag({ className = "" }: { className?: string }) {
   if (!SHOW_SAMPLE_CONTENT_NOTICE) return null;
   return (
     <span
-      className={`inline-flex items-center rounded-full border border-coral/70 bg-coral/10 px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-coral ${className}`}
+      className={`inline-flex items-center rounded-full border border-coral/70 bg-coral/10 px-2 py-0.5 font-mono text-xs font-bold  text-coral ${className}`}
     >
       Sample
     </span>

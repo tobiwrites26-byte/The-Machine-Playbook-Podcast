@@ -61,83 +61,88 @@ function Guest() {
   }
 
   return (
-    <div className="aurora animate-aurora scanlines">
+    <div className="scanlines">
       <div className="section-shell relative py-14 sm:py-20">
         <Mascot
           decorative
           className="pointer-events-none absolute right-0 top-8 hidden h-64 w-auto lg:block"
         />
-        <p className="eyebrow animate-rise"><span className="inline-block" aria-hidden>◆</span> Collaborate</p>
-        <h1 className="animate-rise mt-4 max-w-2xl text-4xl sm:text-5xl">
-          Building something <span className="gradient-text animate-gradient">worth talking about?</span>
+        <h1 className="animate-rise max-w-2xl text-4xl sm:text-5xl">
+          Building something worth talking about?
         </h1>
         <p className="mt-6 max-w-2xl text-muted-foreground">
-          Founders, investors, advisors, and operators with unfiltered insight into how money
-          really moves — tell us what you would cover.
+          Founders, investors, advisors, and operators with unfiltered insight into how money really
+          moves — tell us what you would cover.
         </p>
 
         <Reveal variant="zoom">
-        <form
-          className="glow-card mt-10 max-w-xl space-y-4 rounded-3xl border border-border bg-card p-6 sm:p-8"
-          onSubmit={submit}
-        >
-          <label htmlFor="pitch-name" className="sr-only">Name</label>
-          <input
-            id="pitch-name"
-            className={inputClass}
-            placeholder="Name"
-            name="name"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <label htmlFor="pitch-email" className="sr-only">Email</label>
-          <input
-            id="pitch-email"
-            className={inputClass}
-            placeholder="Email"
-            type="email"
-            name="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <label htmlFor="pitch-message" className="sr-only">What would you talk about?</label>
-          <textarea
-            id="pitch-message"
-            className={`${inputClass} min-h-32`}
-            placeholder="What would you talk about?"
-            name="message"
-            required
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-          <button
-            type="submit"
-            disabled={state === "loading"}
-            className="animate-gradient hover-pop inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-background hover:scale-105 disabled:opacity-70"
-            style={{ backgroundImage: "var(--gradient-hero)" }}
+          <form
+            className="glow-card mt-10 max-w-xl space-y-4 rounded-3xl border border-border bg-card p-6 sm:p-8"
+            onSubmit={submit}
           >
-            {state === "loading" ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-            ) : (
-              <Send className="h-4 w-4" aria-hidden />
+            <label htmlFor="pitch-name" className="sr-only">
+              Name
+            </label>
+            <input
+              id="pitch-name"
+              className={inputClass}
+              placeholder="Name"
+              name="name"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <label htmlFor="pitch-email" className="sr-only">
+              Email
+            </label>
+            <input
+              id="pitch-email"
+              className={inputClass}
+              placeholder="Email"
+              type="email"
+              name="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <label htmlFor="pitch-message" className="sr-only">
+              What would you talk about?
+            </label>
+            <textarea
+              id="pitch-message"
+              className={`${inputClass} min-h-32`}
+              placeholder="What would you talk about?"
+              name="message"
+              required
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            />
+            <button
+              type="submit"
+              disabled={state === "loading"}
+              className="hover-pop inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-70"
+              style={{ backgroundColor: "var(--primary)" }}
+            >
+              {state === "loading" ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              ) : (
+                <Send className="h-4 w-4" aria-hidden />
+              )}
+              {state === "loading" ? "Sending…" : "Send pitch"}
+            </button>
+            {state === "done" && (
+              <p className="animate-rise flex items-center gap-2 text-sm text-mint" role="status">
+                <CheckCircle2 className="h-4 w-4" aria-hidden />
+                Pitch received — thank you. We read every one and reply if it is a fit.
+              </p>
             )}
-            {state === "loading" ? "Sending…" : "Send pitch"}
-          </button>
-          {state === "done" && (
-            <p className="animate-rise flex items-center gap-2 text-sm text-mint" role="status">
-              <CheckCircle2 className="h-4 w-4" aria-hidden />
-              Pitch received — thank you. We read every one and reply if it is a fit.
-            </p>
-          )}
-          {error && (
-            <p className="animate-rise flex items-center gap-2 text-sm text-coral" role="alert">
-              <AlertTriangle className="h-4 w-4" aria-hidden />
-              {error}
-            </p>
-          )}
-        </form>
+            {error && (
+              <p className="animate-rise flex items-center gap-2 text-sm text-coral" role="alert">
+                <AlertTriangle className="h-4 w-4" aria-hidden />
+                {error}
+              </p>
+            )}
+          </form>
         </Reveal>
       </div>
     </div>

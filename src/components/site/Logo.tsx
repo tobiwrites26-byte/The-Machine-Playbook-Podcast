@@ -36,7 +36,7 @@ function Waveform({ className = "" }: { className?: string }) {
 export function Logo({ className = "text-[22px]" }: { className?: string }) {
   return (
     <span
-      className={`font-display inline-block select-none leading-[0.86] tracking-[-0.03em] text-foreground ${className}`}
+      className={`font-logo inline-block select-none leading-[0.86] tracking-[-0.03em] text-foreground ${className}`}
     >
       <span className="sr-only">The Money Playbook Podcast</span>
       <span aria-hidden className="block">
